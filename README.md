@@ -22,6 +22,6 @@ day-02/
 
 ## Resources
 
-- **Web:** Follow the instructions at https://adventofcode.com/2024
+- **Web:** Follow the instructions at https://adventofcode.com/2026
 - **Slack:** [#advent-of-code](https://alan-turing-institute.slack.com/archives/CQX515VL1) channel (Turing only, unfortunately)
 - [Getting started with Git](https://the-turing-way.netlify.app/reproducible-research/vcs/vcs-git.html) (Turing Way link)
