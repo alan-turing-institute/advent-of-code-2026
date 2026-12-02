@@ -1,27 +1,23 @@
-
 # =============================
 # Part 1
 # follow program and compute distance travelled
 # =============================
 
-def calc_distance(program, start_pos="r"):
+def dist(wpt1, wpt2):
+    """Return distance between two waypoints ordered in repeating pattern of roygbv"""
+    diff = "roygbv".index(wpt2) - "roygbv".index(wpt1)
+    if diff > 0:
+        return diff
+    else:
+        return diff + 6
 
-    waypoints = "roygbv" # repeating pattern
-
-    # start at "r" waypoint
-    curr_pos = waypoints.index(start_pos)
-
+def calc_distance(program):    
+    """Return distance travelled"""
+    curr_waypoint = "r"
     dist_travelled = 0
-    for waypoint in program:
-        found = False
-        while not found:
-            curr_pos += 1
-            dist_travelled += 1
-            if curr_pos >= len(waypoints):
-                curr_pos = 0
-            if waypoints[curr_pos] == waypoint:
-                found = True
-    
+    for waypoint in program:   
+        dist_travelled += dist(curr_waypoint, waypoint)
+        curr_waypoint = waypoint
     return dist_travelled
       
 test_programs = ["roygbv", "vbgyor", "vvvvvv"]
