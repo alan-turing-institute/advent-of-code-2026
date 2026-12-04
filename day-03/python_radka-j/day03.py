@@ -1,6 +1,8 @@
 import itertools
-from collections import defaultdict
 
+# =========================================
+# Load grid
+# =========================================
 
 def get_input(filepath="input.txt"):
     with open(filepath) as f:
@@ -8,6 +10,7 @@ def get_input(filepath="input.txt"):
     return [list(line) for line in lines]
 
 grid = get_input()
+
 
 # =========================================
 # Part 1: count number of squares made by trees in a grid
@@ -33,10 +36,6 @@ print("Part 1: ", n_squares)
 # Part 2: include rotated squares
 # =========================================
 
-def is_in_grid(pt, g=grid):
-    i,j = pt
-    return i < len(g) and i >= 0 and j < len(g[0]) and j >= 0
-
 def finish_square(pt1, pt2):
     i,j = pt1
     i2,j2 = pt2
@@ -44,6 +43,10 @@ def finish_square(pt1, pt2):
     pt3 = [i+i_offset, j-j_offset]
     pt4 = [i2+i_offset, j2-j_offset]
     return pt3, pt4
+
+def is_in_grid(pt, g=grid):
+    i,j = pt
+    return i < len(g) and i >= 0 and j < len(g[0]) and j >= 0
     
 def is_tree(pt, g=grid):
     i,j = pt
@@ -53,7 +56,8 @@ for i, row in enumerate(grid[:-1]):
     trees_idx = [j for j,char in enumerate(row) if char=="#"]
     for j in trees_idx:
         tree1 = [i,j]
-        # find trees in rows below and to the right
+        # find trees in rows below and to the right to make top side of a square with
+        # then see if trees exist in the grid to finish the square
         for i2 in range(i+1, len(grid)):
             for j2 in range(j+1, len(grid[0])):
                 if grid[i2][j2] == "#":
