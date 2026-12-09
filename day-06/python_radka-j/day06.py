@@ -55,8 +55,8 @@ print("Part 1: ", grid_center)
 # - light with ID 2 goes at coordinates 29,59
 # - light with ID 3 goes at coordinates 56,35
 #
-# We can find coordinate of a 4th point if we have distances between that point 
-# and each of the 3 coordinates (although this does not guarantee a unique solution)
+# We can find coordinate of a point if we have distances between that point 
+# and the known coordinates (with 3 points this does not guarantee a unique solution)
 ## =========================================
 
 def manhattan_distance(coord1, coord2):
@@ -82,7 +82,7 @@ def get_distance(light1, light2, lights=lights):
                     visited.append(light)
     return min_distance
 
-def find_candidate_coords(light_id, coords={"1": [47,30], "2":[29,59], "3":[56,35]}):
+def find_candidate_coords(light_id, coords):
     """
     Given a light ID, find possible coordinates for its position given the known
     coordinates for lights 1,2 and 3
@@ -107,6 +107,19 @@ def find_candidate_coords(light_id, coords={"1": [47,30], "2":[29,59], "3":[56,3
                 candidates.append([i,j])
     return candidates
     
-# get possible coordinates for location of light 2026
-# !! this returns a line of possible solutions !!
-print("Part 2:", find_candidate_coords("2026"))
+known_coords = {"1": [47,30], "2":[29,59], "3":[56,35]}
+# !! the below returns a line of possible solutions for light 2026 !!
+# print("Part 2: ", find_candidate_coords("2026", known_coords))
+
+# to get a unique solution, we need to know at least one other coordinate 
+# the trilateration approach does not guarantee a unique solution but it can provide one
+# in some cases --> we can use it to locate the position of at least one more light
+# below we search through the edge lights until we get the coordinates for one of them
+for light in edge_lights:
+    candidates = find_candidate_coords(light, known_coords)
+    if len(candidates) == 1:
+        known_coords[light] = candidates[0]
+        break
+
+# we now have 4 known coordinate points to check against
+print("Part 2: ", find_candidate_coords("2026", known_coords))
